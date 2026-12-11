@@ -117,7 +117,7 @@ if (BLACKSMITH_ENABLE_JITTING)
     target_include_directories(
             bs
             PUBLIC
-            ${asmjit_SOURCE_DIR}/src
+            ${asmjit_SOURCE_DIR}
     )
 
     target_link_libraries(
