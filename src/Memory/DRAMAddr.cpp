@@ -9,7 +9,7 @@ void DRAMAddr::initialize(uint64_t num_bank_rank_functions, volatile char *start
   //  configuration. We should get these infos from dmidecode to do it properly, but for now this is easier.
   size_t num_ranks;
   if (num_bank_rank_functions==5) {
-    num_ranks = RANKS(2);
+    num_ranks = RANKS(1);
   } else if (num_bank_rank_functions==4) {
     num_ranks = RANKS(1);
   } else {
@@ -107,18 +107,18 @@ size_t DRAMAddr::base_msb;
 
 nlohmann::json DRAMAddr::get_memcfg_json() {
   std::map<size_t, nlohmann::json> memcfg_to_json = {
-      {(CHANS(1UL) | DIMMS(1UL) | RANKS(1UL) | BANKS(16UL)),
+      {(CHANS(1UL) | DIMMS(1UL) | RANKS(1UL) | BANKS(32UL)),
        nlohmann::json{
            {"channels", 1},
            {"dimms", 1},
            {"ranks", 1},
-           {"banks", 16}}},
-      {(CHANS(1UL) | DIMMS(1UL) | RANKS(2UL) | BANKS(16UL)),
+           {"banks", 32}}},
+      {(CHANS(1UL) | DIMMS(1UL) | RANKS(2UL) | BANKS(32UL)),
        nlohmann::json{
            {"channels", 1},
            {"dimms", 1},
            {"ranks", 2},
-           {"banks", 16}}}
+           {"banks", 32}}}
   };
   return memcfg_to_json[MemConfig.IDENTIFIER];
 }
@@ -204,7 +204,7 @@ void DRAMAddr::initialize_configs() {
   // };
   // >>> reven single_rank (generated from recovered functions) >>>
   struct MemConfiguration single_rank = {
-      .IDENTIFIER = (CHANS(1UL) | DIMMS(1UL) | RANKS(1UL) | BANKS(16UL)),
+      .IDENTIFIER = (CHANS(1UL) | DIMMS(1UL) | RANKS(1UL) | BANKS(32UL)),
       .BK_SHIFT  = 25,
       .BK_MASK   = (0b11111),
       .ROW_SHIFT = 0,
@@ -279,7 +279,7 @@ void DRAMAddr::initialize_configs() {
       }
   };
   struct MemConfiguration dual_rank = {
-      .IDENTIFIER = (CHANS(1UL) | DIMMS(1UL) | RANKS(2UL) | BANKS(16UL)),
+      .IDENTIFIER = (CHANS(1UL) | DIMMS(1UL) | RANKS(2UL) | BANKS(32UL)),
       .BK_SHIFT =  25,
       .BK_MASK =  (0b11111),
       .ROW_SHIFT =  0,
@@ -352,8 +352,8 @@ void DRAMAddr::initialize_configs() {
       }
   };
   DRAMAddr::Configs = {
-      {(CHANS(1UL) | DIMMS(1UL) | RANKS(1UL) | BANKS(16UL)), single_rank},
-      {(CHANS(1UL) | DIMMS(1UL) | RANKS(2UL) | BANKS(16UL)), dual_rank}
+      {(CHANS(1UL) | DIMMS(1UL) | RANKS(1UL) | BANKS(32UL)), single_rank},
+      {(CHANS(1UL) | DIMMS(1UL) | RANKS(2UL) | BANKS(32UL)), dual_rank}
   };
 }
 

@@ -58,7 +58,7 @@ uint64_t static inline GB(uint64_t value) {
 #define MAX_ROWS 30
 
 // number of banks in the system
-#define NUM_BANKS 16
+#define NUM_BANKS 32
 
 // number of active DIMMs in the system
 #define DIMM 1
