@@ -73,7 +73,7 @@ int main(int argc, char **argv) {
   if (ret!=0) Logger::log_error("Instruction setpriority failed.");
 
   // allocate a large bulk of contiguous memory
-  Memory memory(true);
+  Memory memory(false);
   memory.allocate_memory(MEM_SIZE);
 
   // find address sets that create bank conflicts
